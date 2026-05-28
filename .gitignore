@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Pytest
+.pytest_cache/
+
+# mypy
+.mypy_cache/
+
+# Editor directories
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secret and credential files
+.env
+.env.*
+credentials.json
+secrets.json
+secret_keys.json
+*.key
+*.pem
+*.crt
+id_rsa
+id_rsa.pub
+keys/
+
+# Common config files that may contain secrets
+config.ini
+config.yml
+settings.local.yml
+
+# SQLite DBs
+*.sqlite3
+
+# Logs
+*.log
