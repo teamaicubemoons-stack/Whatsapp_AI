@@ -49,7 +49,9 @@ async def handle_webhook(request: Request, background_tasks: BackgroundTasks):
                         
                         # Whitelist check for testing
                         if settings.ALLOWED_TESTERS:
-                            allowed_testers = [num.strip() for num in settings.ALLOWED_TESTERS.split(",")]
+                            # Remove any inline comments and split by comma
+                            clean_testers = str(settings.ALLOWED_TESTERS).split("#")[0].strip()
+                            allowed_testers = [num.strip() for num in clean_testers.split(",") if num.strip()]
                             logger.info(f"🛡️ Whitelist filtering is active. Whitelisted numbers: {allowed_testers}")
                             if sender_number not in allowed_testers:
                                 logger.warning(f"🚫 Ignored message from non-whitelisted tester: {sender_number}")
